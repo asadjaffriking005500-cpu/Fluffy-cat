@@ -1,0 +1,76 @@
+{
+  "entities": {
+    "PlayerProfile": {
+      "title": "PlayerProfile",
+      "description": "Player account state, unlocked level, star totals, and booster inventory for Fluffy Cats Candy.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the player." },
+        "displayName": { "type": "string", "description": "Player display name." },
+        "highestUnlockedLevel": { "type": "integer", "description": "Highest unlocked level from 1 to 999." },
+        "totalStars": { "type": "integer", "description": "Cumulative stars earned across levels." },
+        "totalScore": { "type": "integer", "description": "Cumulative score across levels." },
+        "lives": { "type": "integer", "description": "Available hearts/lives (0 to 5)." },
+        "coins": { "type": "integer", "description": "In-game coins earned from levels." },
+        "hammerCount": { "type": "integer", "description": "Remaining Toy Hammer boosters." },
+        "bombCount": { "type": "integer", "description": "Remaining Paw Bomb boosters." },
+        "lollipopCount": { "type": "integer", "description": "Remaining Rainbow Lollipop boosters." },
+        "extraMovesCount": { "type": "integer", "description": "Remaining +5 Moves boosters." },
+        "soundEnabled": { "type": "boolean", "description": "Whether sound effects are enabled." },
+        "hapticsEnabled": { "type": "boolean", "description": "Whether haptic feedback is enabled." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server creation timestamp." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server update timestamp." }
+      },
+      "required": [
+        "userId",
+        "displayName",
+        "highestUnlockedLevel",
+        "totalStars",
+        "totalScore",
+        "lives",
+        "coins",
+        "hammerCount",
+        "bombCount",
+        "lollipopCount",
+        "extraMovesCount",
+        "soundEnabled",
+        "hapticsEnabled",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "LevelProgress": {
+      "title": "LevelProgress",
+      "description": "Completion progress, star rating, and high score for a specific level (1..999).",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the player." },
+        "levelNumber": { "type": "integer", "description": "Level number from 1 to 999." },
+        "stars": { "type": "integer", "description": "Stars earned on this level (0 to 3)." },
+        "bestScore": { "type": "integer", "description": "Best score achieved on this level." },
+        "completed": { "type": "boolean", "description": "Whether the level has been cleared." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server creation timestamp." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server update timestamp." }
+      },
+      "required": [
+        "userId",
+        "levelNumber",
+        "stars",
+        "bestScore",
+        "completed",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/PlayerProfile" },
+      "description": "Stores each player's profile, booster inventory, and highest unlocked level."
+    },
+    "/users/{userId}/levels/{levelId}": {
+      "schema": { "$ref": "#/entities/LevelProgress" },
+      "description": "Stores star count and best score per completed level for a player."
+    }
+  }
+}

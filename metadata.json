@@ -1,0 +1,6 @@
+{
+  "name": "Fluffy Cats Candy",
+  "description": "A 999-level match-3 puzzle game featuring candy-colored fluffy cats, boosters, and vibrant fairytale worlds.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
